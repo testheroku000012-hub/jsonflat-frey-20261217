@@ -40,6 +40,12 @@ local CPU-time benchmarks against the alternatives:
   very sparse rows (under 5% density with more than 64 columns), which use
   sorted comma-run emission instead. A hand-written raw scanner was also
   benchmarked and discarded: it lost on total CPU across the profile set.
+- **Array-cell quote shortcut.** An array cell with two or more elements
+  always contains a top-level comma, so it is quoted without a regex scan
+  (and `replaceAll` is skipped when the JSON contains no quote character);
+  an empty array (`[]`) is never quoted. Only single-element arrays pay
+  the scan. Emission likewise caches each row's sorted column positions
+  and the sparse-row cutoff instead of recomputing them per cell/row.
 
 ## Run
 
